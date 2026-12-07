@@ -1,0 +1,34 @@
+students = [
+    {"name": "Buse Yılmaz ", "grade": 92, "department": "Yapay Zeka Mühendisliği"},
+    {"name": "Deniz Yıldız ", "grade": 47, "department": "Elektrik Mühendisliği"},
+    {"name": "Burak Bozkurt ", "grade": 79, "department": "Endüstri Mühendisliği"},
+    {"name": "Sevcan Şahin ", "grade": 81, "department": "Makine Mühendisliği"},
+    {"name": "Ali Demir ", "grade": 38, "department": "Elektrik Mühendisliği"},
+]
+
+def get_students_above_grade(student_records, threshold):
+    filtered_students = []
+    for student in student_records:
+        if student["grade"] > threshold:
+            filtered_students.append(student)
+    return filtered_students
+
+def calculate_department_averages(student_records):
+    department_grades = {}
+
+    for student in student_records:
+        dept = student["department"]
+        grade = student["grade"]
+
+        if dept not in department_grades:
+            department_grades[dept] = []
+        department_grades[dept].append(grade)
+
+    averages = {}
+    for dept, grades in department_grades.items():
+        averages[dept] = round(sum(grades) / len(grades), 2)
+    return averages
+
+if __name__ == "__main__":
+    print(get_students_above_grade(students, 60))
+    print(calculate_department_averages(students))
